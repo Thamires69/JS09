@@ -1,0 +1,186 @@
+ATV 1
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada de Dados</title>
+</head>
+<body>
+
+    <h2>Digite seu nome e idade:</h2>
+
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome">
+
+    <label for="idade">Idade:</label>
+    <input type="number" id="idade">
+
+    <button onclick="gerarMensagem()">Gerar Mensagem</button>
+
+    <div id="mensagem"></div>
+
+    <script>
+        function gerarMensagem() {
+            var nome = document.getElementById('nome').value;
+            var idade = document.getElementById('idade').value;
+
+            // COMPLETE AQUI: Crie a mensagem
+            var mensagem = "Seu nome é " + nome + " e você tem " + idade + " anos de idade!";
+
+            document.getElementById('mensagem').innerHTML = mensagem;
+        }
+    </script>
+
+</body>
+</html>
+
+ATV 2
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somar Dois Números</title>
+    <script>
+        function somar() {
+            let valorA = document.getElementById("valorA").value;
+            let valorB = document.getElementById("valorB").value;
+
+            valorA = parseFloat(valorA);
+            valorB = parseFloat(valorB);
+
+            if (!isNaN(valorA) && !isNaN(valorB)) {
+                // COMPLETE AQUI: Calcule a soma
+                let resultado = valorA + valorB;
+
+                document.getElementById("resultado").innerText = 'A soma é: ' + resultado;
+            } else {
+                document.getElementById("resultado").innerText = 'Por favor, digite números válidos.';
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Somar Dois Números</h2>
+
+    <label for="valorA">Digite o primeiro valor:</label>
+    <input type="text" id="valorA">
+    <br>
+    <label for="valorB">Digite o segundo valor:</label>
+    <input type="text" id="valorB">
+
+    <button onclick="somar()">Somar</button>
+
+    <p id="resultado"></p>
+
+</body>
+</html>
+
+ATV 3
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Idade</title>
+    <script>
+        function verIdade() {
+            let idade = parseInt(document.getElementById("idade").value);
+
+            let resultado;
+
+            // COMPLETE AQUI: Verifique as faixas de idade
+            if (idade > 65) {
+                resultado = 'Idoso ' + idade;
+            }
+            else if (idade >= 18) {
+                resultado = 'Maior de idade ' + idade;
+            }
+            else {
+                resultado = 'Menor de idade ' + idade;
+            }
+
+            document.getElementById("resultado").innerText = resultado;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Verificar Idade</h2>
+
+    <label for="idade">Digite a idade:</label>
+    <input type="number" id="idade" min="1" max="99">
+
+    <button onclick="verIdade()">Verificar Idade</button>
+
+    <p id="resultado"></p>
+
+</body>
+</html>
+
+ATV 4
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+    </style>
+    <title>Verificar Dia da Semana</title>
+</head>
+<body>
+
+    <h2>Verificar Dia da Semana</h2>
+
+    <label for="numero">Digite um número de 1 a 7:</label>
+    <input type="number" id="numero" min="1" max="7">
+    <button onclick="verificarDia()">Verificar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function verificarDia() {
+            const numero = parseInt(document.getElementById("numero").value);
+
+            let dia;
+
+            // COMPLETE O SWITCH ABAIXO
+            switch (numero) {
+                case 1:
+                    dia = "Domingo";
+                    break;
+                case 2:
+                    dia = "Segunda-feira";
+                    break;
+                case 3:
+                    dia = "Terça-feira";
+                    break;
+                case 4:
+                    dia = "Quarta-feira";
+                    break;
+                case 5:
+                    dia = "Quinta-feira";
+                    break;
+                case 6:
+                    dia = "Sexta-feira";
+                    break;
+                case 7:
+                    dia = "Sabado";
+                    break;            
+                // COMPLETE OS CASOS DE 3 A 7
+                default:
+                    dia = "Número inválido";
+            }
+
+            document.getElementById("resultado").innerText = "Dia da semana: " + dia;
+        }
+    </script>
+
+</body>
+</html> 
